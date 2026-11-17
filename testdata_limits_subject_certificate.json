@@ -128,7 +128,7 @@
           }
         },
         "400" : {
-          "description" : "",
+          "description" : "| ExceptionCode | ExceptionDescription | Details |\n|-|-|-|\n| 21405 | Błąd walidacji danych wejściowych. | {treść błędu z walidatora} |",
           "content" : {
             "application/json" : {
               "schema" : {
@@ -214,6 +214,9 @@
         ]
       },
       "enrollment" : {
+        "required" : [
+          "maxEnrollments"
+        ],
         "allOf" : [
           {
             "$ref" : "#/components/schemas/EnrollmentSubjectLimitsOverride"
@@ -222,6 +225,9 @@
         "nullable" : true
       },
       "certificate" : {
+        "required" : [
+          "maxCertificates"
+        ],
         "allOf" : [
           {
             "$ref" : "#/components/schemas/CertificateSubjectLimitsOverride"
@@ -244,26 +250,32 @@
 
 
   "EnrollmentSubjectLimitsOverride" : {
+    "required" : [
+      "maxEnrollments"
+    ],
     "type" : "object",
     "properties" : {
       "maxEnrollments" : {
         "minimum" : 0,
         "type" : "integer",
-        "format" : "int32",
-        "nullable" : true
+        "description" : "Maksymalna ilość aktywnych wniosków o certyfikat.",
+        "format" : "int32"
       }
     }
   }
 
 
   "CertificateSubjectLimitsOverride" : {
+    "required" : [
+      "maxCertificates"
+    ],
     "type" : "object",
     "properties" : {
       "maxCertificates" : {
         "minimum" : 0,
         "type" : "integer",
-        "format" : "int32",
-        "nullable" : true
+        "description" : "Maksymalna ilość aktywnych certyfikatów.",
+        "format" : "int32"
       }
     }
   }
@@ -709,11 +721,11 @@ Authorization: Bearer {securityToken}
 body:
 {
   "subjectIdentifierType": "", // type: string; items: #/components/schemas/SubjectIdentifierType;
-  "enrollment": { // type: object; items: #/components/schemas/EnrollmentSubjectLimitsOverride; nullable: true;
-    "maxEnrollments": 0 // type: integer; format: int32; nullable: true;
+  "enrollment": { // type: object; items: #/components/schemas/EnrollmentSubjectLimitsOverride;
+    "maxEnrollments": 0 // required; type: integer; format: int32; description: Maksymalna ilość aktywnych wniosków o certyfikat.
   },
-  "certificate": { // type: object; items: #/components/schemas/CertificateSubjectLimitsOverride; nullable: true;
-    "maxCertificates": 0 // type: integer; format: int32; nullable: true;
+  "certificate": { // type: object; items: #/components/schemas/CertificateSubjectLimitsOverride;
+    "maxCertificates": 0 // required; type: integer; format: int32; description: Maksymalna ilość aktywnych certyfikatów.
   }
 }
 
@@ -865,7 +877,9 @@ responses:
 
 
 response (400): application/json
-description: 
+description: | ExceptionCode | ExceptionDescription | Details |
+|-|-|-|
+| 21405 | Błąd walidacji danych wejściowych. | {treść błędu z walidatora} |
 body:
 {
   "exception": { // type: object; items: #/components/schemas/ExceptionInfo; nullable: true;
@@ -886,7 +900,9 @@ body:
 }
 
 response (400): application/problem+json
-description: 
+description: | ExceptionCode | ExceptionDescription | Details |
+|-|-|-|
+| 21405 | Błąd walidacji danych wejściowych. | {treść błędu z walidatora} |
 body:
 {
   "title": "", // required; type: string; description: Bad Request

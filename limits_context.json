@@ -41,6 +41,9 @@
                 },
                 "collectiveIdentifier" : {
                   "maxInvoices" : 500
+                },
+                "tokens" : {
+                  "maxTokens" : 100
                 }
               }
             }
@@ -132,7 +135,8 @@
     "required" : [
       "batchSession",
       "collectiveIdentifier",
-      "onlineSession"
+      "onlineSession",
+      "tokens"
     ],
     "type" : "object",
     "properties" : {
@@ -172,6 +176,17 @@
           }
         ],
         "description" : "Limity dla identyfikatorów zbiorczych."
+      },
+      "tokens" : {
+        "required" : [
+          "maxTokens"
+        ],
+        "allOf" : [
+          {
+            "$ref" : "#/components/schemas/TokensEffectiveContextLimits"
+          }
+        ],
+        "description" : "Limity dla tokenów KSeF."
       }
     }
   }
@@ -247,6 +262,22 @@
         "minimum" : 2,
         "type" : "integer",
         "description" : "Maksymalna ilość faktur które można przesłać w pojedynczym identyfikatorze zbiorczym.",
+        "format" : "int32"
+      }
+    }
+  }
+
+
+  "TokensEffectiveContextLimits" : {
+    "required" : [
+      "maxTokens"
+    ],
+    "type" : "object",
+    "properties" : {
+      "maxTokens" : {
+        "minimum" : 0,
+        "type" : "integer",
+        "description" : "Maksymalna liczba tokenów KSeF w kontekście, wliczanych do limitu.",
         "format" : "int32"
       }
     }
@@ -715,6 +746,9 @@ body:
   },
   "collectiveIdentifier": { // required; type: object; items: #/components/schemas/CollectiveIdentifierEffectiveContextLimits; description: Limity dla identyfikatorów zbiorczych.
     "maxInvoices": 0 // required; type: integer; format: int32; description: Maksymalna ilość faktur które można przesłać w pojedynczym identyfikatorze zbiorczym.
+  },
+  "tokens": { // required; type: object; items: #/components/schemas/TokensEffectiveContextLimits; description: Limity dla tokenów KSeF.
+    "maxTokens": 0 // required; type: integer; format: int32; description: Maksymalna liczba tokenów KSeF w kontekście, wliczanych do limitu.
   }
 }
 
