@@ -52,7 +52,7 @@
           "x-summary" : "Bad Request"
         },
         "429" : {
-          "description" : "| | req / s | req / min | req / h | grupa\n| --- | --- | --- | --- | --- |\n| **Limity liczby żądań** | 10 | 30 | 120 | other\n",
+          "description" : "| | req / s | req / min | req / h | grupa |\n| --- | --- | --- | --- | --- |\n| **Limity liczby żądań** | 10 | 30 | 120 | other |\n",
           "headers" : {
             "Retry-After" : {
               "schema" : {
@@ -608,9 +608,9 @@ Może zawierać wiele wpisów dla jednego kodu błędu.
 
 
 response (429): application/json
-description: | | req / s | req / min | req / h | grupa
+description: | | req / s | req / min | req / h | grupa |
 | --- | --- | --- | --- | --- |
-| **Limity liczby żądań** | 10 | 30 | 120 | other
+| **Limity liczby żądań** | 10 | 30 | 120 | other |
 
 headers:
 Retry-After: type: integer; format: int32; description: Liczba sekund po których można ponowić żądanie.
@@ -621,9 +621,9 @@ body:
 }
 
 response (429): application/problem+json
-description: | | req / s | req / min | req / h | grupa
+description: | | req / s | req / min | req / h | grupa |
 | --- | --- | --- | --- | --- |
-| **Limity liczby żądań** | 10 | 30 | 120 | other
+| **Limity liczby żądań** | 10 | 30 | 120 | other |
 
 headers:
 Retry-After: type: integer; format: int32; description: Liczba sekund po których można ponowić żądanie.

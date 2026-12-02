@@ -12,7 +12,7 @@
         "Tokeny KSeF"
       ],
       "summary" : "Zatwierdzenie tokena",
-      "description" : "Zatwierdza token w statusie `AwaitingApproval` wskazany numerem referencyjnym. Zatwierdzenia wymaga wyłącznie token, którego generowanie zainicjowano w `rev2` po uwierzytelnieniu tokenem KSeF. Do czasu zatwierdzenia token nie może być użyty do uwierzytelnienia. Tokeny wygenerowane po uwierzytelnieniu inną metodą lub przez dotychczasowe endpointy nie wymagają zatwierdzenia.\n            \nNa zatwierdzenie tokena przewidziano 24 h od momentu nadania statusu `AwaitingApproval`. Po upływie tego czasu token automatycznie przechodzi w status `ApprovalExpired` i nie może już zostać zatwierdzony ani użyty do uwierzytelnienia. Uzyskanie nowego tokena wymaga ponownego zainicjowania generowania.\n            \nToken może zatwierdzić:\n* podmiot posiadający uprawnienia właścicielskie (`Owner`),\n* podmiot z uprawnieniem `CredentialsManage`,\n* właściciel tokena, jeśli posiada wszystkie uprawnienia przewidziane dla tego tokena.\n            \nWłaścicielem i autorem tokena jest podmiot, który zainicjował jego generowanie, wskazany w `authorIdentifier`. Zatwierdzenie tokena przez inny podmiot nie zmienia jego autora. Przy zatwierdzaniu jako właściciel tożsamość zatwierdzającego musi być zgodna z typem i wartością `authorIdentifier`.\n            \nZatwierdzenie tokena innego podmiotu wymaga uprawnień właścicielskich (`Owner`) lub uprawnienia `CredentialsManage` w danym kontekście.\n            \nZatwierdzenie wymaga uwierzytelnienia za pomocą Węzła Krajowego lub podpisu w formacie XAdES akceptowanego w procesie uwierzytelniania w KSeF.\n            \nPo zatwierdzeniu token przechodzi ze statusu `AwaitingApproval` do `Active` albo `NotYetActive`, zależnie od tego, czy rozpoczął się jego okres ważności.\n\n**Headers:**\n\n`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).",
+      "description" : "Zatwierdza token w statusie `AwaitingApproval` wskazany numerem referencyjnym. Zatwierdzenia wymaga wyłącznie token, którego generowanie zainicjowano w `rev2` po uwierzytelnieniu tokenem KSeF. Do czasu zatwierdzenia token nie może być użyty do uwierzytelnienia. Tokeny wygenerowane po uwierzytelnieniu inną metodą lub przez dotychczasowe endpointy nie wymagają zatwierdzenia.\n            \nNa zatwierdzenie tokena przewidziano 24 godziny od momentu nadania statusu `AwaitingApproval`. Po upływie tego czasu token automatycznie przechodzi w status `ApprovalExpired` i nie może już zostać zatwierdzony ani użyty do uwierzytelnienia. Uzyskanie nowego tokena wymaga ponownego zainicjowania generowania.\n            \nToken może zatwierdzić:\n* podmiot posiadający uprawnienia właścicielskie (`Owner`),\n* podmiot z uprawnieniem `CredentialsManage`,\n* właściciel tokena, jeśli posiada wszystkie uprawnienia przewidziane dla tego tokena.\n            \nWłaścicielem i autorem tokena jest podmiot, który zainicjował jego generowanie, wskazany w `authorIdentifier`. Zatwierdzenie tokena przez inny podmiot nie zmienia jego autora. Przy zatwierdzaniu jako właściciel tożsamość zatwierdzającego musi być zgodna z typem i wartością `authorIdentifier`.\n            \nZatwierdzenie tokena innego podmiotu wymaga uprawnień właścicielskich (`Owner`) lub uprawnienia `CredentialsManage` w danym kontekście.\n            \nZatwierdzenie wymaga uwierzytelnienia za pomocą Węzła Krajowego lub podpisu w formacie XAdES akceptowanego w procesie uwierzytelniania w KSeF.\n            \nPo zatwierdzeniu token przechodzi ze statusu `AwaitingApproval` do `Active` albo `NotYetActive`, zależnie od tego, czy rozpoczął się jego okres ważności.\n\n**Headers:**\n\n`X-Error-Format: problem-details` - ustawienie tego nagłówka powoduje zwracanie błędów w formacie **Problem Details** (`application/problem+json`).",
       "parameters" : [
         {
           "name" : "referenceNumber",
@@ -52,7 +52,7 @@
           "x-summary" : "Bad Request"
         },
         "429" : {
-          "description" : "| | req / s | req / min | req / h | grupa\n| --- | --- | --- | --- | --- |\n| **Limity liczby żądań** | 10 | 30 | 120 | other\n",
+          "description" : "| | req / s | req / min | req / h | grupa |\n| --- | --- | --- | --- | --- |\n| **Limity liczby żądań** | 10 | 30 | 120 | other |\n",
           "headers" : {
             "Retry-After" : {
               "schema" : {
@@ -614,9 +614,9 @@ Może zawierać wiele wpisów dla jednego kodu błędu.
 
 
 response (429): application/json
-description: | | req / s | req / min | req / h | grupa
+description: | | req / s | req / min | req / h | grupa |
 | --- | --- | --- | --- | --- |
-| **Limity liczby żądań** | 10 | 30 | 120 | other
+| **Limity liczby żądań** | 10 | 30 | 120 | other |
 
 headers:
 Retry-After: type: integer; format: int32; description: Liczba sekund po których można ponowić żądanie.
@@ -627,9 +627,9 @@ body:
 }
 
 response (429): application/problem+json
-description: | | req / s | req / min | req / h | grupa
+description: | | req / s | req / min | req / h | grupa |
 | --- | --- | --- | --- | --- |
-| **Limity liczby żądań** | 10 | 30 | 120 | other
+| **Limity liczby żądań** | 10 | 30 | 120 | other |
 
 headers:
 Retry-After: type: integer; format: int32; description: Liczba sekund po których można ponowić żądanie.

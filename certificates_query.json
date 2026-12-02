@@ -86,7 +86,11 @@
                     "validFrom" : "2025-08-24T14:15:22+00:00",
                     "validTo" : "2027-08-24T14:15:22+00:00",
                     "lastUseDate" : "2025-08-25T14:15:22+00:00",
-                    "requestDate" : "2025-08-24T14:15:22+00:00"
+                    "requestDate" : "2025-08-24T14:15:22+00:00",
+                    "contextIdentifier" : {
+                      "type" : "Nip",
+                      "value" : "1234445678"
+                    }
                   }
                 ],
                 "hasMore" : false
@@ -111,7 +115,7 @@
           "x-summary" : "Bad Request"
         },
         "429" : {
-          "description" : "| | req / s | req / min | req / h | grupa\n| --- | --- | --- | --- | --- |\n| **Limity liczby żądań** | 10 | 30 | 120 | other\n",
+          "description" : "| | req / s | req / min | req / h | grupa |\n| --- | --- | --- | --- | --- |\n| **Limity liczby żądań** | 10 | 30 | 120 | other |\n",
           "headers" : {
             "Retry-After" : {
               "schema" : {
@@ -215,6 +219,20 @@
         "description" : "Filtruje certyfikaty, które wygasają po podanej dacie.",
         "format" : "date-time",
         "nullable" : true
+      },
+      "contextIdentifierType" : {
+        "allOf" : [
+          {
+            "$ref" : "#/components/schemas/CertificateContextIdentifierType"
+          }
+        ],
+        "description" : "Typ identyfikatora kontekstu. Wymagany łącznie z `contextIdentifierValue`.",
+        "nullable" : true
+      },
+      "contextIdentifierValue" : {
+        "type" : "string",
+        "description" : "Wartość identyfikatora kontekstu. Wymagana łącznie z `contextIdentifierType`. Wyszukiwanie jest częściowe, czyli zwracane są certyfikaty, których identyfikator kontekstu zaczyna się od podanego ciągu znaków.",
+        "nullable" : true
       }
     }
   }
@@ -239,6 +257,16 @@
     ],
     "type" : "string",
     "description" : "| Wartość | Opis |\n| --- | --- |\n| Active | Certyfikat jest aktywny i może zostać użyty do uwierzytelnienia lub realizacji operacji w trybie offline (w zależności od typu certyfikatu). |\n| Blocked | Certyfikat został zablokowany i nie może zostać użyty do uwierzytelnienia i realizacji operacji w trybie offline.            Status przejściowy do czasu zakończenia procesu unieważniania. |\n| Revoked | Certyfikat został unieważniony i nie może zostać użyty do uwierzytelnienia i realizacji operacji w trybie offline. |\n| Expired | Certyfikat wygasł i nie może zostać użyty do uwierzytelnienia i realizacji operacji w trybie offline. |\n"
+  }
+
+
+  "CertificateContextIdentifierType" : {
+    "enum" : [
+      "Nip",
+      "InternalId",
+      "PeppolId"
+    ],
+    "type" : "string"
   }
 
 
@@ -348,6 +376,19 @@
         "type" : "string",
         "description" : "Data złożenia wniosku certyfikacyjnego.",
         "format" : "date-time"
+      },
+      "contextIdentifier" : {
+        "required" : [
+          "type",
+          "value"
+        ],
+        "allOf" : [
+          {
+            "$ref" : "#/components/schemas/CertificateContextIdentifier"
+          }
+        ],
+        "description" : "Identyfikator kontekstu.",
+        "nullable" : true
       }
     }
   }
@@ -800,7 +841,9 @@ body:
 | Blocked | Certyfikat został zablokowany i nie może zostać użyty do uwierzytelnienia i realizacji operacji w trybie offline.            Status przejściowy do czasu zakończenia procesu unieważniania. |
 | Revoked | Certyfikat został unieważniony i nie może zostać użyty do uwierzytelnienia i realizacji operacji w trybie offline. |
 | Expired | Certyfikat wygasł i nie może zostać użyty do uwierzytelnienia i realizacji operacji w trybie offline. |
-  "expiresAfter": "" // type: string; format: date-time; nullable: true; description: Filtruje certyfikaty, które wygasają po podanej dacie.
+  "expiresAfter": "", // type: string; format: date-time; nullable: true; description: Filtruje certyfikaty, które wygasają po podanej dacie.
+  "contextIdentifierType": "", // type: string; items: #/components/schemas/CertificateContextIdentifierType; description: Typ identyfikatora kontekstu. Wymagany łącznie z `contextIdentifierValue`.
+  "contextIdentifierValue": "" // type: string; nullable: true; description: Wartość identyfikatora kontekstu. Wymagana łącznie z `contextIdentifierType`. Wyszukiwanie jest częściowe, czyli zwracane są certyfikaty, których identyfikator kontekstu zaczyna się od podanego ciągu znaków.
 }
 
 
@@ -843,7 +886,11 @@ body:
       "validFrom": "", // required; type: string; format: date-time; description: Data rozpoczęcia ważności certyfikatu.
       "validTo": "", // required; type: string; format: date-time; description: Data wygaśnięcia certyfikatu.
       "lastUseDate": "", // type: string; format: date-time; nullable: true; description: Data ostatniego użycia certyfikatu.
-      "requestDate": "" // required; type: string; format: date-time; description: Data złożenia wniosku certyfikacyjnego.
+      "requestDate": "", // required; type: string; format: date-time; description: Data złożenia wniosku certyfikacyjnego.
+      "contextIdentifier": { // type: object; items: #/components/schemas/CertificateContextIdentifier; description: Identyfikator kontekstu.
+        "type": "", // required; type: string; items: #/components/schemas/CertificateContextIdentifierType; description: Typ identyfikatora.
+        "value": "" // required; type: string; description: Wartość identyfikatora.
+      }
     }
   ],
   "hasMore": true/false // required; type: boolean; description: Flaga informująca o dostępności kolejnej strony wyników.
@@ -902,9 +949,9 @@ Może zawierać wiele wpisów dla jednego kodu błędu.
 
 
 response (429): application/json
-description: | | req / s | req / min | req / h | grupa
+description: | | req / s | req / min | req / h | grupa |
 | --- | --- | --- | --- | --- |
-| **Limity liczby żądań** | 10 | 30 | 120 | other
+| **Limity liczby żądań** | 10 | 30 | 120 | other |
 
 headers:
 Retry-After: type: integer; format: int32; description: Liczba sekund po których można ponowić żądanie.
@@ -915,9 +962,9 @@ body:
 }
 
 response (429): application/problem+json
-description: | | req / s | req / min | req / h | grupa
+description: | | req / s | req / min | req / h | grupa |
 | --- | --- | --- | --- | --- |
-| **Limity liczby żądań** | 10 | 30 | 120 | other
+| **Limity liczby żądań** | 10 | 30 | 120 | other |
 
 headers:
 Retry-After: type: integer; format: int32; description: Liczba sekund po których można ponowić żądanie.

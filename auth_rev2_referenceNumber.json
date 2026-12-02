@@ -184,6 +184,15 @@
                 "Kod 500 | Nieznany błąd" : {
                   "value" : {
                     "startDate" : "2025-10-11T12:23:56.0154302+00:00",
+                    "authenticationMethodInfo" : {
+                      "category" : {
+                        "code" : "XadesSignature",
+                        "rawCode" : "XadesSignature",
+                        "displayName" : "Podpis XAdES"
+                      },
+                      "code" : "xades.qualified-seal",
+                      "displayName" : "Pieczęć kwalifikowana"
+                    },
                     "status" : {
                       "code" : 500,
                       "description" : "Nieznany błąd ({statusCode})"
@@ -229,7 +238,7 @@
           "x-summary" : "Bad Request"
         },
         "429" : {
-          "description" : "| | req / s | req / min | req / h | grupa\n| --- | --- | --- | --- | --- |\n| **Limity liczby żądań** | 60 | - | - | -\n",
+          "description" : "| | req / s | req / min | req / h | grupa |\n| --- | --- | --- | --- | --- |\n| **Limity liczby żądań** | 60 | - | - | - |\n",
           "headers" : {
             "Retry-After" : {
               "schema" : {
@@ -1054,9 +1063,9 @@ Może zawierać wiele wpisów dla jednego kodu błędu.
 
 
 response (429): application/json
-description: | | req / s | req / min | req / h | grupa
+description: | | req / s | req / min | req / h | grupa |
 | --- | --- | --- | --- | --- |
-| **Limity liczby żądań** | 60 | - | - | -
+| **Limity liczby żądań** | 60 | - | - | - |
 
 headers:
 Retry-After: type: integer; format: int32; description: Liczba sekund po których można ponowić żądanie.
@@ -1067,9 +1076,9 @@ body:
 }
 
 response (429): application/problem+json
-description: | | req / s | req / min | req / h | grupa
+description: | | req / s | req / min | req / h | grupa |
 | --- | --- | --- | --- | --- |
-| **Limity liczby żądań** | 60 | - | - | -
+| **Limity liczby żądań** | 60 | - | - | - |
 
 headers:
 Retry-After: type: integer; format: int32; description: Liczba sekund po których można ponowić żądanie.

@@ -54,8 +54,13 @@
               "examples" : {
                 "Kod 100 | Uwierzytelnianie w toku" : {
                   "value" : {
-                    "startDate" : "0001-01-01T00:00:00+00:00",
-                    "authenticationMethod" : "Token",
+                    "startDate" : "2025-05-14T13:23:39+00:00",
+                    "authenticationMethod" : "QualifiedSeal",
+                    "authenticationMethodInfo" : {
+                      "category" : "XadesSignature",
+                      "code" : "xades.qualified-seal",
+                      "displayName" : "Pieczęć kwalifikowana"
+                    },
                     "status" : {
                       "code" : 100,
                       "description" : "Uwierzytelnianie w toku"
@@ -64,8 +69,13 @@
                 },
                 "Kod 200 | Uwierzytelnianie zakończone sukcesem" : {
                   "value" : {
-                    "startDate" : "0001-01-01T00:00:00+00:00",
-                    "authenticationMethod" : "Token",
+                    "startDate" : "2025-05-14T13:23:39+00:00",
+                    "authenticationMethod" : "QualifiedSeal",
+                    "authenticationMethodInfo" : {
+                      "category" : "XadesSignature",
+                      "code" : "xades.qualified-seal",
+                      "displayName" : "Pieczęć kwalifikowana"
+                    },
                     "status" : {
                       "code" : 200,
                       "description" : "Uwierzytelnianie zakończone sukcesem"
@@ -74,8 +84,13 @@
                 },
                 "Kod 460 | Uwierzytelnianie zakończone niepowodzeniem | Nieważny certyfikat" : {
                   "value" : {
-                    "startDate" : "0001-01-01T00:00:00+00:00",
-                    "authenticationMethod" : "Token",
+                    "startDate" : "2025-05-14T13:23:39+00:00",
+                    "authenticationMethod" : "QualifiedSeal",
+                    "authenticationMethodInfo" : {
+                      "category" : "XadesSignature",
+                      "code" : "xades.qualified-seal",
+                      "displayName" : "Pieczęć kwalifikowana"
+                    },
                     "status" : {
                       "code" : 460,
                       "description" : "Uwierzytelnianie zakończone niepowodzeniem",
@@ -87,8 +102,13 @@
                 },
                 "Kod 460 | Uwierzytelnianie zakończone niepowodzeniem | Błąd weryfikacji łańcucha certyfikatów" : {
                   "value" : {
-                    "startDate" : "0001-01-01T00:00:00+00:00",
-                    "authenticationMethod" : "Token",
+                    "startDate" : "2025-05-14T13:23:39+00:00",
+                    "authenticationMethod" : "QualifiedSeal",
+                    "authenticationMethodInfo" : {
+                      "category" : "XadesSignature",
+                      "code" : "xades.qualified-seal",
+                      "displayName" : "Pieczęć kwalifikowana"
+                    },
                     "status" : {
                       "code" : 460,
                       "description" : "Uwierzytelnianie zakończone niepowodzeniem",
@@ -100,8 +120,13 @@
                 },
                 "Kod 460 | Uwierzytelnianie zakończone niepowodzeniem | Niezaufany łańcuch certyfikatów" : {
                   "value" : {
-                    "startDate" : "0001-01-01T00:00:00+00:00",
-                    "authenticationMethod" : "Token",
+                    "startDate" : "2025-05-14T13:23:39+00:00",
+                    "authenticationMethod" : "QualifiedSeal",
+                    "authenticationMethodInfo" : {
+                      "category" : "XadesSignature",
+                      "code" : "xades.qualified-seal",
+                      "displayName" : "Pieczęć kwalifikowana"
+                    },
                     "status" : {
                       "code" : 460,
                       "description" : "Uwierzytelnianie zakończone niepowodzeniem",
@@ -113,8 +138,13 @@
                 },
                 "Kod 460 | Uwierzytelnianie zakończone niepowodzeniem | Certyfikat odwołany" : {
                   "value" : {
-                    "startDate" : "0001-01-01T00:00:00+00:00",
-                    "authenticationMethod" : "Token",
+                    "startDate" : "2025-05-14T13:23:39+00:00",
+                    "authenticationMethod" : "QualifiedSeal",
+                    "authenticationMethodInfo" : {
+                      "category" : "XadesSignature",
+                      "code" : "xades.qualified-seal",
+                      "displayName" : "Pieczęć kwalifikowana"
+                    },
                     "status" : {
                       "code" : 460,
                       "description" : "Uwierzytelnianie zakończone niepowodzeniem",
@@ -126,8 +156,13 @@
                 },
                 "Kod 460 | Uwierzytelnianie zakończone niepowodzeniem | Niepoprawny certyfikat" : {
                   "value" : {
-                    "startDate" : "0001-01-01T00:00:00+00:00",
-                    "authenticationMethod" : "Token",
+                    "startDate" : "2025-05-14T13:23:39+00:00",
+                    "authenticationMethod" : "QualifiedSeal",
+                    "authenticationMethodInfo" : {
+                      "category" : "XadesSignature",
+                      "code" : "xades.qualified-seal",
+                      "displayName" : "Pieczęć kwalifikowana"
+                    },
                     "status" : {
                       "code" : 460,
                       "description" : "Uwierzytelnianie zakończone niepowodzeniem",
@@ -139,8 +174,13 @@
                 },
                 "Kod 500 | Nieznany błąd" : {
                   "value" : {
-                    "startDate" : "0001-01-01T00:00:00+00:00",
-                    "authenticationMethod" : "Token",
+                    "startDate" : "2025-05-14T13:23:39+00:00",
+                    "authenticationMethod" : "QualifiedSeal",
+                    "authenticationMethodInfo" : {
+                      "category" : "XadesSignature",
+                      "code" : "xades.qualified-seal",
+                      "displayName" : "Pieczęć kwalifikowana"
+                    },
                     "status" : {
                       "code" : 500,
                       "description" : "Nieznany błąd ({statusCode})"
@@ -214,7 +254,7 @@
           "x-summary" : "Bad Request"
         },
         "429" : {
-          "description" : "| | req / s | req / min | req / h | grupa\n| --- | --- | --- | --- | --- |\n| **Limity liczby żądań** | 60 | - | - | -\n",
+          "description" : "| | req / s | req / min | req / h | grupa |\n| --- | --- | --- | --- | --- |\n| **Limity liczby żądań** | 60 | - | - | - |\n",
           "headers" : {
             "Retry-After" : {
               "schema" : {
@@ -1067,9 +1107,9 @@ Może zawierać wiele wpisów dla jednego kodu błędu.
 
 
 response (429): application/json
-description: | | req / s | req / min | req / h | grupa
+description: | | req / s | req / min | req / h | grupa |
 | --- | --- | --- | --- | --- |
-| **Limity liczby żądań** | 60 | - | - | -
+| **Limity liczby żądań** | 60 | - | - | - |
 
 headers:
 Retry-After: type: integer; format: int32; description: Liczba sekund po których można ponowić żądanie.
@@ -1082,9 +1122,9 @@ body:
 }
 
 response (429): application/problem+json
-description: | | req / s | req / min | req / h | grupa
+description: | | req / s | req / min | req / h | grupa |
 | --- | --- | --- | --- | --- |
-| **Limity liczby żądań** | 60 | - | - | -
+| **Limity liczby żądań** | 60 | - | - | - |
 
 headers:
 Retry-After: type: integer; format: int32; description: Liczba sekund po których można ponowić żądanie.

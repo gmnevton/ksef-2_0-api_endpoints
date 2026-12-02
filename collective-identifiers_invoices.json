@@ -70,6 +70,7 @@
                 "invoices" : [
                   {
                     "ksefNumber" : "1111111111-20260612-6310EC800000-DA",
+                    "collectiveIdentifierNumber" : "8631941578-IZ202607-323B52184000-CD",
                     "payment" : {
                       "amount" : 100,
                       "currency" : "PLN"
@@ -79,6 +80,7 @@
                   },
                   {
                     "ksefNumber" : "1111111111-20260612-62EAFD400000-B3",
+                    "collectiveIdentifierNumber" : "8631941578-IZ202607-323B52184000-CD",
                     "payment" : {
                       "amount" : 45,
                       "currency" : "PLN"
@@ -108,7 +110,7 @@
           "x-summary" : "Bad Request"
         },
         "429" : {
-          "description" : "| | req / s | req / min | req / h | grupa\n| --- | --- | --- | --- | --- |\n| **Limity liczby żądań** | 20 | 120 | 240 | collectiveIdentifier\n",
+          "description" : "| | req / s | req / min | req / h | grupa |\n| --- | --- | --- | --- | --- |\n| **Limity liczby żądań** | 20 | 120 | 240 | collectiveIdentifier |\n",
           "headers" : {
             "Retry-After" : {
               "schema" : {
@@ -185,6 +187,8 @@
     "type" : "object",
     "properties" : {
       "collectiveIdentifierNumbers" : {
+        "maxItems" : 10,
+        "minItems" : 1,
         "type" : "array",
         "items" : {
           "type" : "string"
@@ -825,9 +829,9 @@ Może zawierać wiele wpisów dla jednego kodu błędu.
 
 
 response (429): application/json
-description: | | req / s | req / min | req / h | grupa
+description: | | req / s | req / min | req / h | grupa |
 | --- | --- | --- | --- | --- |
-| **Limity liczby żądań** | 20 | 120 | 240 | collectiveIdentifier
+| **Limity liczby żądań** | 20 | 120 | 240 | collectiveIdentifier |
 
 headers:
 Retry-After: type: integer; format: int32; description: Liczba sekund po których można ponowić żądanie.
@@ -838,9 +842,9 @@ body:
 }
 
 response (429): application/problem+json
-description: | | req / s | req / min | req / h | grupa
+description: | | req / s | req / min | req / h | grupa |
 | --- | --- | --- | --- | --- |
-| **Limity liczby żądań** | 20 | 120 | 240 | collectiveIdentifier
+| **Limity liczby żądań** | 20 | 120 | 240 | collectiveIdentifier |
 
 headers:
 Retry-After: type: integer; format: int32; description: Liczba sekund po których można ponowić żądanie.
